@@ -1,0 +1,44 @@
+(1) Reducer
+
+1- create reducer to set state and change it.
+2- create reducer function that take two parameters (State: {}, Action)
+   const reducerName = (state: {initialValues: value}, action) => {}
+3- write switch or if condition to handel choose Action
+   if(action.type === "ActionName"){return {initialValues: state.newValue}}....
+4- finally return state if no condition is met.
+5- create file ActionTypes to define specific types name
+
+
+
+(2) Store
+
+1- create store..
+2- import { createStore } from "redux"
+3- import reducerName from reducerFolder
+4- const storeName = createStore(reducerName);
+
+
+(3) Provider
+
+1- open App.js or index.js
+2- import { store } from storeFolder
+3- import {Provider} from "react-redux"
+4- wrap AppComponent by store <Provider store={store}> </Provider>
+
+
+(4) access data from store reducer with useSelector
+
+1- import React , { useSelector } from "react-redux"  => to select reducer
+2- write in functionComponent :
+   const data = useSelector(ArrowFunction)
+   ArrowFunction => ex: state => state
+   console.log(state);
+
+
+(5) change data from store reducer with useDispatch
+
+1- import React , { useSelector, useDispatch } from "react-redux"  => to select reducer
+2- write in functionComponent :
+   const dispatchData = useDispatch();
+   in button => onClick={() => dispatchData({ type: "ActionName" })}
+   console.log(state);
